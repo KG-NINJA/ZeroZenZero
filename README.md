@@ -6,45 +6,22 @@
 ZeroZenZero aims to blend scientific reproducibility with intuitive, poetic narrative.  
 Every output can be regenerated and verified by both humans and AI agents.
 
-## 🚀 How to Reproduce
-1. `git clone ...`
-2. Create a `.env` file in the root directory (see `.env.example`)
-3. Install dependencies: `pip install -r requirements.txt`
-4. Run analysis:  
-    - `python scripts/analyze_ndvi.py`
-    - `python scripts/eval_accuracy.py`
-    - `python scripts/generate_report.py`
-5. Check `/results/writeup.md`
+## Reproduce the single-pixel reference
 
-## 📁 Directory Structure
-- `data/raw/` — Input data (NDVI, GeoTIFF, ground truth, etc)
-- `data/processed/` — Processed/intermediate data
-- `scripts/` — Main processing and evaluation scripts
-- `results/` — Generated writeups and visualizations
+From the repository root with Python 3.10+:
 
----
-## 🚩 Project Progress
+```sh
+python analyze_ndvi.py 0.2 0.6
+python -m pip install -r requirements.txt
+python -m pytest
+```
 
-- [2025-08-03] 🚀 Initial pipeline published!
-    - Dummy NDVI GeoTIFF generator: **Anyone can reproduce the project from zero.**
-    - NDVI analysis script: **Automatic calculation & PNG visualization.**
-    - Results are output to `/results/` for full transparency and traceability.
-- Codebase now ready for:
-    - Automated benchmarking and agent-driven evaluation
-    - Markdown/LaTeX writeup generation
-    - Integration with LLM agents or external AI pipelines
+The example prints `0.50000000`. Arguments are normalized **red, then
+near-infrared** reflectance in [0, 1], not raw sensor counts. NDVI is
+(NIR − red) / (NIR + red). Two zero inputs produce `nodata`, not a zero
+index. No credentials, downloads of imagery or external services are needed.
 
-**All steps are reproducible from a fresh clone. Just follow the README below!**
+This checkout provides the numerical reference and tests. The previously
+described GeoTIFF, evaluation and writeup scripts are not included.
 
----
-
-> *Next: Anomaly detection, ground truth benchmarking, and full agent automation.*
-
-
-
-## 📝 For Japanese readers
-
-日本語による解説・READMEは [README_JA.md](README_JA.md) をご覧ください。
-
----
-
+[日本語](README_JA.md)
